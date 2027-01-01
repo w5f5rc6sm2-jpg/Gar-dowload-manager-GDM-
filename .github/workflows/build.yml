@@ -1,9 +1,14 @@
-name: Build GDM Linux & macOS
+name: Build Linux & macOS
 
 on:
   push:
     branches: [ main ]
+  release:
+    types: [ published ]
   workflow_dispatch:
+
+permissions:
+  contents: write
 
 jobs:
   build-linux:
@@ -13,18 +18,23 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: '3.11'
-      - name: Install system & Python dependencies
+      - name: Install dependencies
         run: |
           sudo apt-get update
           sudo apt-get install -y python3-gi python3-gi-cairo gir1.2-gtk-3.0 gir1.2-webkit2-4.1 libgirepository1.0-dev libcairo2-dev
           pip install pywebview requests pystray pillow pyinstaller
-      - name: Build Linux Binary
+      - name: Build GDM-Linux
         run: |
           python3 -m PyInstaller --noconsole --onefile --add-data "ui.html:." --hidden-import=requests --hidden-import=pystray --hidden-import=PIL --name "GDM-Linux" GDM.py
       - uses: actions/upload-artifact@v4
         with:
           name: GDM-Linux
           path: dist/GDM-Linux
+      - name: Attach to Release
+        if: github.event_name == 'release'
+        uses: softprops/action-gh-release@v2
+        with:
+          files: dist/GDM-Linux
 
   build-macos:
     runs-on: macos-latest
@@ -36,7 +46,7 @@ jobs:
       - name: Install dependencies
         run: |
           pip3 install pywebview requests pystray pillow pyinstaller
-      - name: Build macOS App
+      - name: Build GDM-macOS.zip
         run: |
           python3 -m PyInstaller --windowed --add-data "ui.html:." --hidden-import=requests --hidden-import=pystray --hidden-import=PIL --name "GDM" GDM.py
           cd dist && zip -r GDM-macOS.zip GDM.app
@@ -44,3 +54,8 @@ jobs:
         with:
           name: GDM-macOS
           path: dist/GDM-macOS.zip
+      - name: Attach to Release
+        if: github.event_name == 'release'
+        uses: softprops/action-gh-release@v2
+        with:
+          files: dist/GDM-macOS.zip
