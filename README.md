@@ -1,9 +1,6 @@
 # ⚡ Gar Download Manager (GDM)
 
-![Platform](https://shields.io)
-![Language](https://shields.io)
-![License](https://shields.io)
-![Status](https://shields.io)
+
 
 **Gar Download Manager (GDM)** là trình quản lý tải xuống mã nguồn mở siêu nhẹ dành cho Windows 10/11, lấy cảm hứng từ tốc độ chia luồng của MDM và giao diện hiện đại, dễ dùng của FDM — hỗ trợ tiếng Việt 100% và đi kèm tiện ích tích hợp trình duyệt.
 
