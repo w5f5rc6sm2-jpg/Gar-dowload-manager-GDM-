@@ -25,10 +25,13 @@ jobs:
           pip install pywebview requests pystray pillow pyinstaller
       - name: Build GDM-Linux
         run: |
-          SRC=$(find . -name "GDM.py" | head -n 1)
-          if [ -z "$SRC" ]; then echo "CHUA CO FILE GDM.py TREN REPO! Hay upload GDM.py, downloader.py, ui.html len repo truoc."; exit 1; fi
+          SRC=$(find . -maxdepth 3 \( -name "GDM.py" -o -name "code.py" \) | head -n 1)
+          if [ -z "$SRC" ]; then echo "Khong tim thay GDM.py hoac code.py!"; exit 1; fi
           cd "$(dirname "$SRC")"
-          python3 -m PyInstaller --noconsole --onefile --add-data "ui.html:." --hidden-import=requests --hidden-import=pystray --hidden-import=PIL --name "GDM-Linux" GDM.py
+          ENTRY=$(basename "$SRC")
+          DATA_ARG=""
+          if [ -f "ui.html" ]; then DATA_ARG="--add-data ui.html:."; fi
+          python3 -m PyInstaller --noconsole --onefile $DATA_ARG --hidden-import=requests --hidden-import=pystray --hidden-import=PIL --name "GDM-Linux" "$ENTRY"
           mkdir -p "$GITHUB_WORKSPACE/out"
           cp dist/GDM-Linux "$GITHUB_WORKSPACE/out/"
       - uses: actions/upload-artifact@v4
@@ -53,10 +56,13 @@ jobs:
           pip3 install pywebview requests pystray pillow pyinstaller
       - name: Build GDM-macOS.zip
         run: |
-          SRC=$(find . -name "GDM.py" | head -n 1)
-          if [ -z "$SRC" ]; then echo "CHUA CO FILE GDM.py TREN REPO! Hay upload GDM.py, downloader.py, ui.html len repo truoc."; exit 1; fi
+          SRC=$(find . -maxdepth 3 \( -name "GDM.py" -o -name "code.py" \) | head -n 1)
+          if [ -z "$SRC" ]; then echo "Khong tim thay GDM.py hoac code.py!"; exit 1; fi
           cd "$(dirname "$SRC")"
-          python3 -m PyInstaller --windowed --add-data "ui.html:." --hidden-import=requests --hidden-import=pystray --hidden-import=PIL --name "GDM" GDM.py
+          ENTRY=$(basename "$SRC")
+          DATA_ARG=""
+          if [ -f "ui.html" ]; then DATA_ARG="--add-data ui.html:."; fi
+          python3 -m PyInstaller --windowed $DATA_ARG --hidden-import=requests --hidden-import=pystray --hidden-import=PIL --name "GDM" "$ENTRY"
           mkdir -p "$GITHUB_WORKSPACE/out"
           cd dist && zip -r "$GITHUB_WORKSPACE/out/GDM-macOS.zip" GDM.app
       - uses: actions/upload-artifact@v4
