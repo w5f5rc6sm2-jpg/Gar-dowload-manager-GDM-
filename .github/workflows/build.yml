@@ -1,0 +1,46 @@
+name: Build GDM Linux & macOS
+
+on:
+  push:
+    branches: [ main ]
+  workflow_dispatch:
+
+jobs:
+  build-linux:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - name: Install system & Python dependencies
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y python3-gi python3-gi-cairo gir1.2-gtk-3.0 gir1.2-webkit2-4.1 libgirepository1.0-dev libcairo2-dev
+          pip install pywebview requests pystray pillow pyinstaller
+      - name: Build Linux Binary
+        run: |
+          python3 -m PyInstaller --noconsole --onefile --add-data "ui.html:." --hidden-import=requests --hidden-import=pystray --hidden-import=PIL --name "GDM-Linux" GDM.py
+      - uses: actions/upload-artifact@v4
+        with:
+          name: GDM-Linux
+          path: dist/GDM-Linux
+
+  build-macos:
+    runs-on: macos-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - name: Install dependencies
+        run: |
+          pip3 install pywebview requests pystray pillow pyinstaller
+      - name: Build macOS App
+        run: |
+          python3 -m PyInstaller --windowed --add-data "ui.html:." --hidden-import=requests --hidden-import=pystray --hidden-import=PIL --name "GDM" GDM.py
+          cd dist && zip -r GDM-macOS.zip GDM.app
+      - uses: actions/upload-artifact@v4
+        with:
+          name: GDM-macOS
+          path: dist/GDM-macOS.zip
