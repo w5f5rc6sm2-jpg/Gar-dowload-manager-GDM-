@@ -3,6 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="GDM (Gar Download Manager) — Trình quản lý tải xuống mã nguồn mở siêu nhẹ, tải đa luồng, miễn phí theo giấy phép MIT.">
 <title>GDM (Gar Download Manager) — Tải Xuống Chính Thức</title>
 <style>
 *{box-sizing:border-box;margin:0;padding:0;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif}
@@ -23,60 +24,89 @@ h1{font-size:28px;font-weight:800;background:linear-gradient(to right,#fff,#cbd5
 .card span{font-size:12px;color:#94a3b8;line-height:1.4;display:block}
 .dl-box{background:rgba(15,23,42,.55);border:1px solid rgba(255,255,255,.1);border-radius:20px;padding:20px;text-align:center;margin-bottom:18px}
 .btn{display:block;width:100%;padding:16px 24px;background:linear-gradient(135deg,#2563eb,#0ea5e9);color:#fff;text-decoration:none;border-radius:14px;font-size:16px;font-weight:700;box-shadow:0 10px 25px rgba(37,99,235,.4),inset 0 1px 1px rgba(255,255,255,.4);transition:.2s;margin-bottom:16px}
-.btn:hover{transform:translateY(-2px);box-shadow:0 14px 30px rgba(14,165,233,.5);filter:brightness(1.08)}
+.btn:hover,.btn:focus-visible{transform:translateY(-2px);box-shadow:0 14px 30px rgba(14,165,233,.5);filter:brightness(1.08);outline:2px solid #7dd3fc;outline-offset:2px}
 .os{display:flex;align-items:center;justify-content:center;gap:10px;flex-wrap:wrap;font-size:13px;color:#94a3b8}
 .os a{color:#e2e8f0;text-decoration:none;font-weight:500;padding:7px 14px;border-radius:10px;background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.1);transition:.2s}
-.os a:hover{background:rgba(255,255,255,.16);border-color:rgba(255,255,255,.25)}
+.os a:hover,.os a[aria-current="true"]{background:rgba(56,189,248,.2);border-color:rgba(56,189,248,.5);color:#fff}
 .foot{display:flex;justify-content:space-between;align-items:center;font-size:12px;color:#94a3b8;padding-top:14px;border-top:1px solid rgba(255,255,255,.08);flex-wrap:wrap;gap:10px}
 .foot a{color:#38bdf8;text-decoration:none;font-weight:500}
 .foot a:hover{text-decoration:underline}
 @media(max-width:540px){.hero{flex-direction:column;text-align:center}.grid{grid-template-columns:1fr}.glass{padding:24px 18px}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
 </style>
 </head>
 <body>
-<div class="glass">
+<main class="glass">
   <div class="top">
-    <span class="pill">✨ Phiên bản Stable</span>
+    <span class="pill">✨ v1.0.0-stable</span>
     <span class="pill mit">📜 Giấy phép Mã nguồn mở MIT</span>
   </div>
-  <div class="hero">
-    <div class="icon">⬇️</div>
+  <header class="hero">
+    <div class="icon" aria-hidden="true">⬇️</div>
     <div>
       <h1>GDM (Gar Download Manager)</h1>
       <p>Trình quản lý tải xuống mã nguồn mở siêu nhẹ — tăng tốc tải file nhanh chóng, giao diện hiện đại và an toàn tuyệt đối cho máy tính.</p>
     </div>
-  </div>
-  <div class="grid">
-    <div class="card"><div class="c-icon">🚀</div><div><strong>Tăng tốc tải vượt trội</strong><span>Hỗ trợ tải đa luồng, bắt link mượt mà và quản lý file gọn gàng.</span></div></div>
-    <div class="card"><div class="c-icon">⚡</div><div><strong>Siêu nhẹ ~0% CPU / GPU</strong><span>Tiết kiệm tài nguyên hệ thống, chạy mượt mà trên mọi cấu hình.</span></div></div>
-    <div class="card"><div class="c-icon">🛡️</div><div><strong>An toàn &amp; Sạch 100%</strong><span>Không virus, không quảng cáo, không thu thập dữ liệu người dùng.</span></div></div>
-    <div class="card"><div class="c-icon">🔓</div><div><strong>Chứng nhận MIT License</strong><span>Mã nguồn mở minh bạch, tự do sử dụng và kiểm tra công khai.</span></div></div>
-  </div>
-  <div class="dl-box">
-    <a id="main-btn" class="btn" href="#" download>📥 Tải xuống cho Windows (.exe)</a>
+  </header>
+  <section class="grid" aria-label="Tính năng nổi bật">
+    <div class="card"><div class="c-icon" aria-hidden="true">🚀</div><div><strong>Tăng tốc tải vượt trội</strong><span>Hỗ trợ tải đa luồng, bắt link mượt mà và quản lý file gọn gàng.</span></div></div>
+    <div class="card"><div class="c-icon" aria-hidden="true">⚡</div><div><strong>Siêu nhẹ ~0% CPU / GPU</strong><span>Tiết kiệm tài nguyên hệ thống, chạy mượt mà trên mọi cấu hình.</span></div></div>
+    <div class="card"><div class="c-icon" aria-hidden="true">🛡️</div><div><strong>An toàn &amp; Sạch 100%</strong><span>Không virus, không quảng cáo, không thu thập dữ liệu người dùng.</span></div></div>
+    <div class="card"><div class="c-icon" aria-hidden="true">🔓</div><div><strong>Chứng nhận MIT License</strong><span>Mã nguồn mở minh bạch, tự do sử dụng và kiểm tra công khai.</span></div></div>
+  </section>
+  <section class="dl-box" aria-label="Tải xuống">
+    <a id="main-btn" class="btn" href="#" rel="noopener">📥 Tải xuống cho Windows (.7z)</a>
     <div class="os">
       <span>Nền tảng khác:</span>
-      <a id="l-win" href="#" download>🪟 Windows (.exe)</a>
-      <a id="l-mac" href="#" download>🍎 macOS (.dmg)</a>
-      <a id="l-lin" href="#" download>🐧 Linux (.zip)</a>
+      <a id="l-win" href="#" rel="noopener">🪟 Windows (.7z)</a>
+      <a id="l-mac" href="#" rel="noopener">🍎 macOS (.zip)</a>
+      <a id="l-lin" href="#" rel="noopener">🐧 Linux (.zip)</a>
     </div>
-  </div>
-  <div class="foot">
+  </section>
+  <footer class="foot">
     <span>💡 Windows SmartScreen: Bấm <b>More info</b> → <b>Run anyway</b></span>
-    <a id="repo-a" href="#" target="_blank">Xem mã nguồn trên GitHub →</a>
-  </div>
-</div>
+    <a id="repo-a" href="#" target="_blank" rel="noopener noreferrer">Xem mã nguồn trên GitHub →</a>
+  </footer>
+</main>
 <script>
-const d="https://github.com",u="w5f5rc6sm2-jpg",r="GDM",repo=d+"/"+u+"/"+r,f=repo+"/releases/latest/download/";
-const w=f+"GDM.exe",m=f+"GDM-macOS.dmg",l=f+"GDM-Linux.zip";
-document.getElementById("repo-a").href=repo;
-document.getElementById("l-win").href=w;
-document.getElementById("l-mac").href=m;
-document.getElementById("l-lin").href=l;
-const b=document.getElementById("main-btn"),p=navigator.userAgent.toLowerCase();
-if(p.includes("mac")){b.href=m;b.textContent="📥 Tải xuống cho macOS (.dmg)";}
-else if(p.includes("linux")){b.href=l;b.textContent="📥 Tải xuống cho Linux (.zip)";}
-else{b.href=w;b.textContent="📥 Tải xuống cho Windows (.exe)";}
+const CONFIG = {
+  repo: "https://github.com/w5f5rc6sm2-jpg/Gar-dowload-manager-GDM-",
+  version: "v1.0.0-stable",
+  urls: {
+    win: "https://github.com/w5f5rc6sm2-jpg/Gar-dowload-manager-GDM-/releases/download/v1.0.0-stable/GDM.7z",
+    mac: "https://github.com/w5f5rc6sm2-jpg/Gar-dowload-manager-GDM-/releases/download/v1.0.0-stable/GDM-macOS.zip",
+    lin: "https://github.com/w5f5rc6sm2-jpg/Gar-dowload-manager-GDM-/releases/download/v1.0.0-stable/GDM-Linux.zip"
+  },
+  labels: {
+    win: "📥 Tải xuống cho Windows (.7z)",
+    mac: "📥 Tải xuống cho macOS (.zip)",
+    lin: "📥 Tải xuống cho Linux (.zip)"
+  }
+};
+
+document.getElementById("repo-a").href = CONFIG.repo;
+document.getElementById("l-win").href = CONFIG.urls.win;
+document.getElementById("l-mac").href = CONFIG.urls.mac;
+document.getElementById("l-lin").href = CONFIG.urls.lin;
+
+function detectPlatform() {
+  const hintPlatform = navigator.userAgentData?.platform?.toLowerCase() || "";
+  const ua = navigator.userAgent.toLowerCase();
+  const source = hintPlatform || ua;
+  if (source.includes("mac")) return "mac";
+  if (source.includes("linux") || source.includes("x11")) return "lin";
+  return "win";
+}
+
+const platform = detectPlatform();
+const mainBtn = document.getElementById("main-btn");
+mainBtn.href = CONFIG.urls[platform];
+mainBtn.textContent = CONFIG.labels[platform];
+
+const activeLink = document.getElementById(
+  platform === "mac" ? "l-mac" : platform === "lin" ? "l-lin" : "l-win"
+);
+if (activeLink) activeLink.setAttribute("aria-current", "true");
 </script>
 </body>
 </html>
